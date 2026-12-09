@@ -1,0 +1,169 @@
+GA-X99-UD4P StrapTest v2 (guarded ICC trials)
+Log file: STRAP-003.TXT
+SMBIOS confirmed X99-UD4P-CF and F23c.
+LPC PCI vendor/device: 0x8D478086
+MEI PCI vendor/device: 0x8D3A8086
+PMBASE: 0x0400
+Initial ME registers
+  HFS raw:      0x1E000255
+  H_GS raw:     0x13000BF0
+  GS_SHDW1 raw: 0x00000201
+  Initial OC watchdog control: 0x00002007
+ICC protocol lookup: 0x0000000000000000
+OC watchdog protocol lookup: 0x0000000000000000
+ICC BCLK clock mask: 0x00000002
+ICC BCLK lookup status: 0x00000000
+Clock 1 Current: 100.00 MHz, DmiPegRatio=0 (5:5 / 1.00x / 100 MHz strap), SSC=0 (0.01%), Mode=0x4
+Clock 1 Boot:    100.00 MHz, DmiPegRatio=0 (5:5 / 1.00x / 100 MHz strap), SSC=0 (0.01%), Mode=0x4
+Clock 1 Default: 100.00 MHz, DmiPegRatio=0 (5:5 / 1.00x / 100 MHz strap), SSC=0 (0.01%), Mode=0x4
+  ME VAR SHADOW raw: 0x00000000
+  PREBOOT CLOCK DATA[0] (HostClk):        0
+  PREBOOT CLOCK DATA[4] (GearRatio):      10000
+  IccData[0x09] (Saved DMI/PEG cache):    0x00
+  IntelSetup[0x0539] (PCIE_3 bifurcat.):  0x00
+  IntelSetup[0x1301] (Saved DMI/PEG):     0x00
+CPU ratio: 20
+Turbo mode: 0x01
+Uncore ratio: 20
+Memory multiplier code: 0x0640
+  TSC vs PCH PM timer: 2600.02 MHz
+  APERF vs PCH PM timer: 2000.01 MHz
+  MPERF vs PCH PM timer: 2600.02 MHz
+  TSC / nominal ratio estimate: 100.00 MHz
+  APERF / configured fixed ratio estimate: 100.00 MHz
+
+[1] Stage 125 MHz / 5:4 and cold reset
+[2] Stage 125 MHz / 5:4 and return to shell
+[3] Live trial: isolated H_GS request
+[4] Live trial: ICC SetCurrent request
+[R] Restore Clock 1 boot setting to its reported baseline default
+[Q] Save telemetry and exit
+Selected action 3
+This live request may stall the machine. Watchdog recovery is unverified on this board. Press Y to run one trial.
+Pre-trial ME registers
+  HFS raw:      0x1E000255
+  H_GS raw:     0x13000BF0
+  GS_SHDW1 raw: 0x00000201
+  TSC vs PCH PM timer: 2600.02 MHz
+  APERF vs PCH PM timer: 2000.01 MHz
+  MPERF vs PCH PM timer: 2600.02 MHz
+  TSC / nominal ratio estimate: 100.00 MHz
+  APERF / configured fixed ratio estimate: 100.00 MHz
+  Pre-trial watchdog register: 0x00002007
+CHECKPOINT: preparing isolated H_GS request.
+POST-TRIAL: The request returned and post-trial reads completed.
+  Verified armed watchdog register: 0x0040E007
+  Post-disable watchdog register:   0x00002007
+  PCI write status: 0x0000000000000000
+  Pre-trial HFS: 0x1E000255
+  Sample 1 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 2 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 3 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 4 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 5 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 6 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 7 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 8 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 9 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 10 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 11 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 12 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 13 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 14 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 15 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 16 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 17 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 18 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 19 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 20 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 21 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 22 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 23 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 24 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 25 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 26 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 27 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 28 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 29 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 30 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 31 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 32 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 33 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 34 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 35 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 36 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 37 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 38 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 39 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 40 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 41 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 42 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 43 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 44 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 45 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 46 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 47 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 48 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 49 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Sample 50 (approximate ms after request returned)
+    HFS raw: 0x1E000255
+  Post-trial H_GS:     0x60000001
+  Post-trial GS_SHDW1: 0x00000201
+  Post-trial Clock 1 Current: 100.00 MHz, DmiPegRatio=0 (5:5 / 1.00x / 100 MHz strap), SSC=0 (0.01%), Mode=0x4
+  Post-trial Clock 1 Boot:    100.00 MHz, DmiPegRatio=0 (5:5 / 1.00x / 100 MHz strap), SSC=0 (0.01%), Mode=0x4
+  TSC vs PCH PM timer: 2600.01 MHz
+  APERF vs PCH PM timer: 2000.01 MHz
+  MPERF vs PCH PM timer: 2600.01 MHz
+  TSC / nominal ratio estimate: 100.00 MHz
+  APERF / configured fixed ratio estimate: 100.00 MHz
+Compare the ICC readback with the two clock estimates. Reset before booting Windows.
+END OF STRAP TEST

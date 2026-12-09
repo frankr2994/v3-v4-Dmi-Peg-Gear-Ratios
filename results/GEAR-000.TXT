@@ -1,0 +1,145 @@
+============================================================
+GA-X99-UD4P GearProbe v1 (Read-Only Silicon & ME ICC Probe)
+============================================================
+Logging to file: GEAR-000.TXT
+UEFI firmware revision: 0x0005000B
+
+[1] CPU & Uncore Lock Gate Inputs
+  CPUID(1) signature: 0x000406F1
+  CPU Brand: Intel(R) Xeon(R) CPU E5-2697A v4 @ 2.60GHz
+  Active IDTR base:  0x00000000B3ACC018
+  Active IDTR limit: 0x0FFF
+  Microcode (MSR 0x8B[63:32]): 0x0B00002E
+  MSR_PLATFORM_INFO (0xCE):    0x20080C3BF2811A00
+  Max Non-Turbo Ratio:         26x
+  MSR_TURBO_RATIO_LIMIT(0x1AD):0x1F1F1F2021222424
+  1-Core Max Turbo Ratio:      36x
+  MSR_FLEX_RATIO (0x194):      0x0000000000000000
+  MSR 0x194 OC_BINS [19:17]:   0x0
+  Uncore Bus (from MSR 0x300): 0xFF
+  PCI 1E.3 Vendor/Device:      0x6FC08086
+  CAPID4 (1E.3 + 0x94):        0x24038EA1
+  CAPID4 bit 8 (OC_DISABLED):  0x0
+    PCI 1E.3 + 0x84:           0x00188904
+    PCI 1E.3 + 0x88:           0x08000083
+    PCI 1E.3 + 0x8C:           0x56100000
+    PCI 1E.3 + 0x90:           0x0000000C
+    PCI 1E.3 + 0x94:           0x24038EA1
+    PCI 1E.3 + 0x98:           0xC62FBECB
+    PCI 1E.3 + 0x9C:           0x602FBECB
+
+[2] Exception-Guarded CPU MSR 0x61E Silicon Test
+  Control + (RDMSR 0xCE) faulted:       0x0
+  Control - (RDMSR 0x3FFFFFFF) faulted: 0x1
+  Control - trapped RIP:                0x0000000140001087
+  #GP exception guard self-test:        PASS (fault caught & recovered)
+  RDMSR(0x61E) status:                  #GP FAULTED (MSR 0x61E locked/absent!)
+  RDMSR #GP error code:                 0x0000000000000000
+
+[3] Intel ME HECI-1 (PCI 00:16.0) Strap & Status
+  00:16.0 + 0x00 (VID/DID via CF8):     0x8D3A8086
+  00:16.0 + 0x40 (HFS):                 0x1E000255
+  00:16.0 + 0x48 (GMES):                0x66002306
+  00:16.0 + 0x4C (H_GS):                0x10000BF0
+  00:16.0 + 0x60 (GS_SHDW1):            0x00000200
+  00:16.0 + 0x64 (GS_SHDW2):            0x00004000
+  ME active strap (00:16.0+0x60[2:0]):  0 (5:5 / 1.00x / 100 MHz strap)
+
+[4] Intel ME ICC_OVERCLOCKING_PROTOCOL Live Query
+  GetInfo icc_status:                   0x00000000
+  ICC Library Version:                  9.0.0.1262
+  ICC Clock Count:                      8
+  Usage bit -> Clock ID map (GetClockId):
+    Usage bit 00: Clock ID 2 (USAGE_BCLK / DMI_PEG)
+    Usage bit 01: Clock ID 2
+    Usage bit 02: Clock ID 2
+    Usage bit 03: Clock ID 4
+    Usage bit 04: Clock ID 4
+    Usage bit 05: unused / status=0x00000003
+    Usage bit 06: Clock ID 4
+    Usage bit 07: Clock ID 4
+    Usage bit 08: unused / status=0x00000003
+    Usage bit 09: unused / status=0x00000003
+    Usage bit 10: unused / status=0x00000003
+    Usage bit 11: unused / status=0x00000003
+    Usage bit 12: unused / status=0x00000003
+    Usage bit 13: unused / status=0x00000003
+
+  --- Clock 00 ---
+    GetClockRanges icc_status: 0x0000001D
+
+  --- Clock 01 ---
+    Frequency Range:    42.85 MHz .. 540.00 MHz (42857000 .. 540000000 Hz)
+    UsageMask:          0x0007
+    Role:               BCLK / DMI / PEG Clock (UsageMask bit 0 = 1)
+    SSC Max (0.01%):    250
+    SSC ChangeAllowed:  0x01
+    SSC HaltAllowed:    0x01
+    SSC Up/Ctr/Down:    0x001
+    Current: 100.00 MHz (100000000 Hz), DmiPegRatio=0 (5:5 / 1.00x / 100 MHz strap), SSC=0 (0.01%), Mode=4 (Down)
+    Boot:    100.00 MHz (100000000 Hz), DmiPegRatio=0 (5:5 / 1.00x / 100 MHz strap), SSC=0 (0.01%), Mode=4 (Down)
+    Default: 100.00 MHz (100000000 Hz), DmiPegRatio=0 (5:5 / 1.00x / 100 MHz strap), SSC=0 (0.01%), Mode=4 (Down)
+    Current BCLK:       100.00 MHz, Ratio=0 (5:5 / 1.00x / 100 MHz strap)
+    Boot BCLK:          100.00 MHz, Ratio=0 (5:5 / 1.00x / 100 MHz strap)
+
+  --- Clock 02 ---
+    Frequency Range:    99.53 MHz .. 100.00 MHz (99539000 .. 100000000 Hz)
+    UsageMask:          0x00D8
+    SSC Max (0.01%):    50
+    SSC ChangeAllowed:  0x01
+    SSC HaltAllowed:    0x01
+    SSC Up/Ctr/Down:    0x001
+    Current: 100.00 MHz (100000000 Hz), DmiPegRatio=0 (5:5 / 1.00x / 100 MHz strap), SSC=50 (0.01%), Mode=4 (Down)
+    Boot:    100.00 MHz (100000000 Hz), DmiPegRatio=0 (5:5 / 1.00x / 100 MHz strap), SSC=50 (0.01%), Mode=4 (Down)
+    Default: 100.00 MHz (100000000 Hz), DmiPegRatio=0 (5:5 / 1.00x / 100 MHz strap), SSC=50 (0.01%), Mode=4 (Down)
+
+  --- Clock 03 ---
+    GetClockRanges icc_status: 0x0000001D
+
+  --- Clock 04 ---
+    GetClockRanges icc_status: 0x0000001D
+
+  --- Clock 05 ---
+    GetClockRanges icc_status: 0x0000001D
+
+  --- Clock 06 ---
+    GetClockRanges icc_status: 0x0000001D
+
+  --- Clock 07 ---
+    GetClockRanges icc_status: 0x0000001D
+
+[5] NVRAM & Current Multiplier Cross-Check
+  IccData size:                         0x001E
+  0000  00 00 10 27 10 27 00 00 32 00 00 00 00 01 01 00
+  0010  01 01 00 01 01 00 01 00 00 00 01 13 00 00
+  IccData[0x0A] Clock 1 DmiPegRatio:    0x00
+  IccData[0x16] Clock 1 RatioSupported: 0x01
+  IccData[0x1A] ICC Registers Unlocked: 0x01
+  IntelSetup[0x12EB] ICC Override:      0x00
+  IntelSetup[0x1301] Saved DMI/PEG:     0x00
+  IntelSetup[0x1304] DMI Block Gate:    0x01
+  IntelSetup[0x130D] DMI/PEG Row Gate:  0x01
+  IntelSetup[0x1311] ICC Edit Gate:     0x01
+  Setup[0x0034] CPU Clock Ratio:        0x0000
+  Setup[0x003A] CPU Base Clock Mode:    0x00000000
+  Setup[0x0042] Gear Ratio (M.I.T.):    0x0000FFFF
+  Setup[0x004A] Host Clock Value:       0x0000FFFF
+  Setup[0x0087] CPU PLL Selection:      0x00
+  Setup[0x008D] Uncore Ratio:           0x0000
+  Setup[0x00FC] System Memory Mult:     0xFFFF
+
+============================================================
+[6] DMI/PEG Gear Ratio (5:4 / 125 MHz) Readiness Verdict
+============================================================
+  [PASS] #GP exception trap verified on live CPU
+  [PASS] Uncore CAPID4 bit 8 (OC_DISABLED) is 0
+  [FAIL] CPU MSR 0x61E raised #GP on RDMSR (fused off in CPU pcode)
+  [FAIL] CPU MSR 0x61E rejected WRMSR with #GP
+  [PASS] Intel ME ICC BCLK/DMI/PEG clock located
+  [PASS] Intel ME BCLK FreqMax allows >= 125.00 MHz: 540.00 MHz
+
+CONCLUSION: Retail Xeon silicon blocks MSR 0x61E in CPU pcode.
+Do NOT flash the PEI MSR 0x61E patch (it would #GP at PEI 0x53).
+Use 1:1 (5:5) M.I.T. Host Clock Value tuning (~103-105 MHz) instead.
+
+END OF GEAR PROBE

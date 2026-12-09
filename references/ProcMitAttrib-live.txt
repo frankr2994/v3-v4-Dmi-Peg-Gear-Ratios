@@ -1,0 +1,13 @@
+00050003
+HIICrc32
+CB30F47E
+
+GUID
+ec87d643-eba4-4bb5-a1e5-3f3e36b20da9
+Attributes
+00000007
+Variable Name
+ProcMitAttrib
+Variable Data
+10 01 01 01 00 00 00 01 00 00 00 00 01 EE 01 01
+

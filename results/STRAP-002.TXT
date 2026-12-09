@@ -1,0 +1,46 @@
+GA-X99-UD4P StrapTest v2 (guarded ICC trials)
+Log file: STRAP-002.TXT
+SMBIOS confirmed X99-UD4P-CF and F23c.
+LPC PCI vendor/device: 0x8D478086
+MEI PCI vendor/device: 0x8D3A8086
+PMBASE: 0x0400
+Initial ME registers
+  HFS raw:      0x1E000255
+  H_GS raw:     0x13000BF0
+  GS_SHDW1 raw: 0x00000200
+  Initial OC watchdog control: 0x00002007
+ICC protocol lookup: 0x0000000000000000
+OC watchdog protocol lookup: 0x0000000000000000
+ICC BCLK clock mask: 0x00000002
+ICC BCLK lookup status: 0x00000000
+Clock 1 Current: 100.00 MHz, DmiPegRatio=0 (5:5 / 1.00x / 100 MHz strap), SSC=0 (0.01%), Mode=0x4
+Clock 1 Boot:    100.00 MHz, DmiPegRatio=0 (5:5 / 1.00x / 100 MHz strap), SSC=0 (0.01%), Mode=0x4
+Clock 1 Default: 100.00 MHz, DmiPegRatio=0 (5:5 / 1.00x / 100 MHz strap), SSC=0 (0.01%), Mode=0x4
+  ME VAR SHADOW raw: 0x00000000
+  PREBOOT CLOCK DATA[0] (HostClk):        0
+  PREBOOT CLOCK DATA[4] (GearRatio):      10000
+  IccData[0x09] (Saved DMI/PEG cache):    0x00
+  IntelSetup[0x0539] (PCIE_3 bifurcat.):  0x00
+  IntelSetup[0x1301] (Saved DMI/PEG):     0x00
+CPU ratio: 20
+Turbo mode: 0x01
+Uncore ratio: 20
+Memory multiplier code: 0x0640
+  TSC vs PCH PM timer: 2600.01 MHz
+  APERF vs PCH PM timer: 2000.01 MHz
+  MPERF vs PCH PM timer: 2600.02 MHz
+  TSC / nominal ratio estimate: 100.00 MHz
+  APERF / configured fixed ratio estimate: 100.00 MHz
+
+[1] Stage 125 MHz / 5:4 and cold reset
+[2] Stage 125 MHz / 5:4 and return to shell
+[3] Live trial: isolated H_GS request
+[4] Live trial: ICC SetCurrent request
+[R] Restore Clock 1 boot setting to its reported baseline default
+[Q] Save telemetry and exit
+Selected action 1
+Staging a 125 MHz / 5:4 request for clock 1.
+SetBootClockSettings status: 0x00000000
+Clock 1 staged readback: 125.04 MHz, DmiPegRatio=1 (5:4 / 1.25x / 125 MHz strap), SSC=0 (0.01%), Mode=0x4
+Staging verified. Saving the log before cold reset.
+END OF STRAP TEST (COLD RESET)

@@ -1,0 +1,51 @@
+============================================================
+GA-X99-UD4P StrapTest v1 (ME ICC 5:4 / 125 MHz Strap Tester)
+============================================================
+Log file: STRAP-001.TXT
+
+[1] Live Crystal-Referenced Clock Measurement (PCH ACPI PM Timer)
+  LPC 00:1F.0 VID/DID:            0x8D478086
+  PCH ACPI PMBASE:                0x0400
+  Measured CPU BCLK (TSC / 26x):  100.00 MHz
+  Measured Active Core Clock:     2000.00 MHz
+  Measured Invariant TSC Clock:   2600.00 MHz
+  PCH OC_WDT_CTL (PMBASE+0x54):   0x00002007
+  OC_WDT Failure Status [bit 23]: 0x0
+  Stall(50ms)-relative BCLK:      100.00 MHz
+
+[2] Live Intel ME Strap, ICC Clock 1, & Breadcrumbs
+  PCI 00:16.0 + 0x40 (HFS):       0x1E000255
+  PCI 00:16.0 + 0x4C (H_GS):      0x13000BF0
+  PCI 00:16.0 + 0x60 (GS_SHDW1):  0x00000201
+  ME Hardware Strap (0x60[2:0]):  1 (5:4 / 1.25x / 125 MHz strap)
+  WDT_PROTOCOL->CheckStatus():    0x07
+  WDT_PROTOCOL->IsWdtEnabled():   0x00
+  Clock 1 Current: 100.00 MHz, DmiPegRatio=0 (5:5 / 1.00x / 100 MHz strap), SSC=0 (0.01%), Mode=0x4
+  Clock 1 Boot:    100.00 MHz, DmiPegRatio=0 (5:5 / 1.00x / 100 MHz strap), SSC=0 (0.01%), Mode=0x4
+  Clock 1 Default: 100.00 MHz
+  ME VAR SHADOW (bit 0x4=IccPlat revert): 0x00000000
+  PREBOOT CLOCK DATA[0] (HostClk):        0
+  PREBOOT CLOCK DATA[4] (GearRatio):      10000
+  IccData[0x0A] (Clock 1 DmiPegRatio):    0x00
+  IntelSetup[0x0539] (PCIE_3 bifurcat.):  0x00
+  IntelSetup[0x1301] (Saved DMI/PEG):     0x00
+
+[3] Multiplier Safety Audit for 125.00 MHz BCLK
+  Setup[0x0034] CPU Clock Ratio (0=Auto): 20
+  Setup[0x0054] Turbo Boost Mode:         0 (Auto / Enabled)
+  Setup[0x008D] Uncore Ratio (0=Auto):    20
+  Setup[0x00FC] Memory Mult (0xFFFF=Auto):0x0640
+  Projected Peak Core Clock @ 125 MHz:    2500 MHz
+  [OK] Projected core frequency at 125 MHz is within safe test range.
+
+------------------------------------------------------------
+Select Action:
+  [1] Stage Clock 1 = 125.00 MHz, DmiPegRatio = 1 (5:4) & COLD RESET NOW
+  [2] Stage Clock 1 = 125.00 MHz, DmiPegRatio = 1 (5:4) ONLY (no reset)
+  [R] Reset ME Boot Clocks to Default 100.00 MHz (5:5)
+  [Q] Quit (Read-Only Telemetry Saved)
+Choice: q
+
+Action: Read-only telemetry capture (no ME writes).
+
+END OF STRAP TEST

@@ -1,0 +1,9 @@
+*.efi
+*.exe
+*.dll
+*.sys
+*.lib
+*.obj
+*.bin
+*.zip
+*.rom
