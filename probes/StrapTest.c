@@ -34,7 +34,11 @@ struct Console {
 };
 
 struct BootServices {
-    uint8_t pad0[0x60];
+    uint8_t pad0[0x38];
+    Status (*get_memory_map)(size_t *,void *,size_t *,size_t *,uint32_t *);
+    Status (*allocate_pool)(unsigned,size_t,void **);
+    Status (*free_pool)(void *);
+    uint8_t before_wait[0x10];
     Status (*wait_for_event)(size_t count, void **events, size_t *index);
     uint8_t pad1[0x30];
     Status (*handle_protocol)(void *handle, const struct Guid *guid, void **interface);
@@ -803,7 +807,7 @@ Status efi_main(void *image,struct SystemTable *table)
     const wchar_t *cmdline = NULL;
     uint32_t cmd_bytes = 0;
     Status log_open_st = open_strap_log(image,table,&cmdline,&cmd_bytes);
-    tee(HANDOFF_ONLY ? L"GA-X99-UD4P IccBootTrace (read-only snapshot)\r\n" :
+    tee(HANDOFF_ONLY ? L"GA-X99-UD4P IccBootTrace v2 (read-only snapshot)\r\n" :
                        L"GA-X99-UD4P StrapTest v2 (guarded ICC trials)\r\n");
     if (log_open_st) hex_line(L"USB log creation status: ",log_open_st,16,1);
     else { tee(L"Log file: "); tee(log_filename); tee(L"\r\n"); }

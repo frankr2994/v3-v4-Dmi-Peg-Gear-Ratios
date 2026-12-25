@@ -40,18 +40,25 @@ typedef struct {
     unsigned matches;
 } HandoffResult;
 
-static int scan_handoffs(const uint8_t *list,HandoffResult *result)
+
+enum HandoffScan { HANDOFF_VALID, HANDOFF_BAD_HEADER, HANDOFF_BAD_RECORD, HANDOFF_NO_END };
+
+static enum HandoffScan scan_handoffs(const uint8_t *list,size_t size,HandoffResult *result,size_t *stop)
 {
-    if (!list || handoff_word(list,2) != 1 || handoff_word(list+2,2) < 0x38) return 0;
-    uintptr_t start = (uintptr_t)list, end = (uintptr_t)handoff_word(list+0x30,8);
-    if (end < start || end-start < 0x38 || end-start > 16*1024*1024) return 0;
+    *stop = 0;
+    if (!list || size < 0x38 || handoff_word(list,2) != 1 ||
+        handoff_word(list+2,2) < 0x38) return HANDOFF_BAD_HEADER;
     result->boot_mode = (uint32_t)handoff_word(list+0xc,4);
-    for (size_t offset=0;offset <= end-start;) {
+    size_t offset = 0;
+    for (; size - offset >= 8;) {
+        *stop = offset;
         const uint8_t *record = list+offset;
         unsigned type = (unsigned)handoff_word(record,2);
         unsigned length = (unsigned)handoff_word(record+2,2);
-        if (type == 0xffff) return length == 8;
-        if (length < 8 || length > end-start-offset) return 0;
+        if (length < 8 || length > size-offset || (length & 7))
+            return HANDOFF_BAD_RECORD;
+        if (type == 0xffff)
+            return length == 8 ? HANDOFF_VALID : HANDOFF_BAD_RECORD;
         if (type == 4 && length >= 24 && handoff_guid_matches(record+8,&clock_hob_guid)) {
             result->clock = record;
             result->length = length;
@@ -59,15 +66,79 @@ static int scan_handoffs(const uint8_t *list,HandoffResult *result)
         }
         offset += length;
     }
-    return 0;
+    *stop = offset;
+    return HANDOFF_NO_END;
+}
+
+#define HANDOFF_EFI_BUFFER_TOO_SMALL UINT64_C(0x8000000000000005)
+
+static size_t handoff_scan_bound(struct BootServices *boot,const void *list)
+{
+    size_t bytes = 0, stride = 0, key = 0;
+    uint32_t version = 0;
+    Status st = boot->get_memory_map(&bytes,NULL,&key,&stride,&version);
+    if (st != HANDOFF_EFI_BUFFER_TOO_SMALL || !bytes || bytes > 1024*1024 ||
+        stride < 40 || stride > 4096) {
+        hex_line(L"Memory map sizing status: ",st,16,1);
+        return 0;
+    }
+    bytes += 8*stride;
+    void *memory_map = NULL;
+    st = boot->allocate_pool(4,bytes,&memory_map);
+    if (st || !memory_map) {
+        hex_line(L"Memory map allocation status: ",st,16,1);
+        return 0;
+    }
+    st = boot->get_memory_map(&bytes,memory_map,&key,&stride,&version);
+    size_t bound = 0;
+    uintptr_t address = (uintptr_t)list;
+    if (!st && stride >= 40) {
+        const uint8_t *descriptors = memory_map;
+        for (size_t offset=0;bytes-offset >= stride;offset += stride) {
+            const uint8_t *descriptor=descriptors+offset;
+            unsigned type=(unsigned)handoff_word(descriptor,4);
+            if (type != 2 && type != 4 && type != 6 && type != 9 && type != 10) continue;
+            uint64_t physical = handoff_word(descriptor+8,8);
+            uint64_t pages = handoff_word(descriptor+24,8);
+            if (address < physical || pages > UINT64_MAX/4096) continue;
+            uint64_t length=pages*4096, displacement=address-physical;
+            if (displacement >= length) continue;
+            bound=(size_t)(length-displacement);
+            hex_line(L"Handoff mapping type: ",type,2,0);
+            break;
+        }
+    } else hex_line(L"Memory map read status: ",st,16,1);
+    boot->free_pool(memory_map);
+    const size_t limit=16*1024*1024;
+    return bound > limit ? limit : bound;
 }
 
 static void log_handoff(const struct SystemTable *table)
 {
     tee(L"\r\n[Firmware handoff]\r\n");
+    const uint8_t *list = handoff_list(table);
+    if (!list) {
+        tee(L"HOB list entry unavailable in the UEFI configuration table.\r\n");
+        return;
+    }
+    size_t extent = handoff_scan_bound(table->boot,list);
+    if (extent < 0x38) {
+        tee(L"HOB list address is outside a verified firmware data range.\r\n");
+        return;
+    }
+    uintptr_t recorded_end = (uintptr_t)handoff_word(list+0x30,8);
+    uintptr_t start = (uintptr_t)list;
+    tee(recorded_end >= start && recorded_end - start < extent ?
+        L"PHIT end pointer falls within the mapped scan range.\r\n" :
+        L"PHIT end pointer is outside the mapped scan range. Walking record lengths to the end marker.\r\n");
     HandoffResult report = {0};
-    if (!scan_handoffs(handoff_list(table),&report)) {
-        tee(L"Firmware handoff list unavailable or invalid. Continuing with live clock readback.\r\n");
+    size_t stop = 0;
+    enum HandoffScan status = scan_handoffs(list,extent,&report,&stop);
+    if (status != HANDOFF_VALID) {
+        hex_line(L"HOB scan stop offset: ",stop,8,1);
+        tee(status == HANDOFF_BAD_HEADER ? L"Missing or invalid PHIT header.\r\n" :
+            status == HANDOFF_BAD_RECORD ? L"Malformed or out-of-range HOB record.\r\n" :
+                                           L"HOB end marker not found within the mapped range.\r\n");
         return;
     }
     hex_line(L"PHIT boot mode: ",report.boot_mode,8,1);
